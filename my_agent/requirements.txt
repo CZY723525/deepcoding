@@ -1,0 +1,36 @@
+# DeepCoding AI 助手 - 依赖列表
+
+# Flask 框架
+Flask==2.3.3
+Flask-CORS==4.0.0
+
+# API 限流
+flask-limiter==3.5.0
+
+# HTTP 请求
+requests==2.31.0
+
+# 文档解析
+PyPDF2==3.0.1
+python-docx==0.8.11
+openpyxl==3.1.2
+python-pptx==0.6.23
+chardet==5.2.0
+
+# 网页解析
+beautifulsoup4==4.12.2
+lxml==4.9.3
+
+# 图片处理
+Pillow==10.1.0
+pytesseract==0.3.10
+
+# 搜索
+duckduckgo-search==5.2.0
+tavily-python==0.3.4
+
+# 生产环境
+gunicorn==21.2.0
+
+# 测试
+pytest==7.4.3

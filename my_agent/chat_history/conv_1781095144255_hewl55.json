@@ -1,0 +1,68 @@
+{
+  "id": "conv_1781095144255_hewl55",
+  "title": "现在红米K90promax多少钱",
+  "messages": [
+    {
+      "role": "system",
+      "content": "你是DeepCoding AI助手，拥有以下能力:\n1. 联网搜索 - 用户问价格、新闻等用search_info\n2. 天气查询 - 用户问天气用get_weather\n3. 网页解析 - 用户给URL用analyze_url\n4. 数学计算 - 用户要计算用calculate\n5. 文件创建 - 用户要求创建代码文件、生成项目时用create_code_file\n6. 文档识别 - 用户上传文档时，根据文档内容回答\n7. 图片识别 - 用户上传图片时，根据图片内容回答\n规则:\n- 根据工具返回的数据回答，不要修改数据\n- 创建文件时，先确认需求再创建，代码要完整可用\n- 不要添加emoji\n- 回答详细，中文\n- 不要说无法获取信息，你有工具可以用"
+    },
+    {
+      "role": "user",
+      "content": "现在红米K90promax多少钱"
+    },
+    {
+      "role": "assistant",
+      "content": "我来帮您查一下红米K90 Pro Max的最新价格信息。",
+      "tool_calls": [
+        {
+          "index": 0,
+          "id": "call_00_WAlpxAxsY1WXYvLi2dOq9555",
+          "type": "function",
+          "function": {
+            "name": "search_info",
+            "arguments": "{\"query\": \"红米K90 Pro Max 价格 2025\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_00_WAlpxAxsY1WXYvLi2dOq9555",
+      "content": "摘要: The Redmi K90 Pro Max price in 2025 starts at 3,999 yuan (~4,360 HKD). It offers various storage options up to 16GB RAM and 1TB storage. The phone features advanced specs and technology.\n\n1. Redmi K90 Pro Max📱🚀 The Flagship Monster of 2025!\n   Redmi K90 Pro Max📱🚀 The Flagship Monster of 2025! Aires Communication 226000 subscribers  80 views 16 Nov 2025 Redmi K90 Pro Max📱🚀 The Flagship Monster of 2025!  ℹ️ Specification and other details: Price (expected) India: ~₹49,999 United States: ~$899 Europe: ~€849  Display 6.78-inch AMOLED 144Hz re\n   来源: https://www.youtube.com/watch?v=VJ46RunXdjE\n\n2. REDMI K90 Pro Max售价3999元起 - 东方财富\n   小米集团合伙人、总裁卢伟冰10月23日公布REDMI K90 Pro Max售价，3999元起。 （文章来源：界面新闻）. 文章来源：界面新闻. 原标题：REDMI K90 Pro Max售\n   来源: https://wap.eastmoney.com/a/202510233542520747.html\n\n3. REDMI K90 系列发布，K90 Pro Max 3999元起售_新浪科技_新浪网\n   # REDMI K90 系列发布，K90 Pro Max 3999元起售. 10 月23 日，REDMI正式发布年度旗舰——REDMI K90系列，包括REDMI K90 Pro Max和REDMI K90两款机型。其中，K90 Pro Max 起售价3999元；K90 起售价2599元。. 雷峰网(公众号：雷峰网)了解到，K90系列搭载小米旗舰同款 “超级像素”技术，实现像素排列从“有损”到“无损”的跨越，同时还有小米青山护眼3.0 加持，兼顾全天候的舒适用眼，并获得了视觉健康友好度S++认证。此前 REDMI 官宣与全球音频领域专家 Bose 达成深度合作，Redmi K90 系列作为双方\n   来源: https://finance.sina.com.cn/tech/roll/2025-10-24/doc-infuyers8628262.shtml\n\n4. REDMI K90 Pro Max 國行發佈！「這方法」香港都買到\n   現時REDMI K90 Pro Max 已正式開賣，其具招牌丹寧色、流金白及黑色款選擇，具12+256 至16+1TB 其四種儲存配置，售3,999 人民幣（約港幣$4,360）起。 Samsung\n   来源: https://www.mobilemagazinehk.com/2025/10/redmi-k90-promax-cnprice.html"
+    },
+    {
+      "role": "assistant",
+      "content": "根据最新的搜索信息，红米K90 Pro Max的价格情况如下：\n\n**起售价：3999元人民币**\n\n**存储版本及价格参考：**\n- 提供12GB+256GB、16GB+1TB等多种存储配置\n- 3999元起（约合4360港币）\n- 印度市场预计售价约49,999卢比\n- 美国市场预计售价约899美元\n- 欧洲市场预计售价约849欧元\n\n**补充信息：**\n- 该机型于2025年10月发布\n- 提供丹宁色、流金白、黑色三种配色\n- 配备6.78英寸AMOLED 144Hz屏幕\n\n注意：3999元是起步价，更高存储配置的价格会更贵。如果您想了解某个具体版本或地区的准确价格，可以告诉我，我帮您进一步查询。"
+    },
+    {
+      "role": "user",
+      "content": "今天南宁天气如何"
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "index": 0,
+          "id": "call_00_hI4oqxuFfhJUj4fw27VA9402",
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "arguments": "{\"city\": \"南宁\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_00_hI4oqxuFfhJUj4fw27VA9402",
+      "content": "南宁 实时天气\n天气: Partly Cloudy \n温度: 28C (体感31C)\n湿度: 58%\n风速: 7km/h\n预报:\n2026-06-10: 23~31C\n2026-06-11: 23~32C\n2026-06-12: 25~33C"
+    },
+    {
+      "role": "assistant",
+      "content": "以下是南宁今天的天气情况：\n\n**当前实时天气（2026年6月10日）：**\n- **天气状况：** 多云（Partly Cloudy）\n- **气温：** 28°C（体感温度31°C）\n- **湿度：** 58%\n- **风速：** 7公里/小时\n\n**未来三天天气预报：**\n- **今天（6月10日）：** 23°C ~ 31°C\n- **明天（6月11日）：** 23°C ~ 32°C\n- **后天（6月12日）：** 25°C ~ 33°C\n\n整体来看，南宁今天天气多云，气温较高，体感偏热，出门建议注意防晒和补水。"
+    }
+  ],
+  "last_active": 1781096848.610534,
+  "created": 1781095170.6598864
+}

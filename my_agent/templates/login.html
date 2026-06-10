@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeepCoding</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Inter',system-ui,sans-serif;height:100vh;overflow:hidden}
+
+        .login{display:flex;height:100vh}
+
+        /* 左侧品牌区 */
+        .brand{
+            flex:1.15;background:#111827;color:#fff;
+            padding:0 70px;display:flex;flex-direction:column;
+            justify-content:space-between;position:relative;overflow:hidden
+        }
+        .brand-bg{position:absolute;inset:0;overflow:hidden}
+        .brand-bg .circle{position:absolute;border-radius:50%;border:1px solid rgba(255,255,255,0.06)}
+        .brand-bg .c1{width:600px;height:600px;top:-200px;right:-200px}
+        .brand-bg .c2{width:400px;height:400px;bottom:-100px;left:-100px}
+        .brand-bg .c3{width:300px;height:300px;top:40%;left:30%;border-color:rgba(255,255,255,0.03)}
+
+        .brand-top{position:relative;z-index:1;padding-top:60px}
+        .brand-logo{display:flex;align-items:center;gap:16px;margin-bottom:0}
+        .brand-logo .icon{
+            width:46px;height:46px;
+            background:linear-gradient(135deg,#f59e0b,#f97316);
+            border-radius:12px;display:flex;align-items:center;justify-content:center;
+            font-size:18px;font-weight:800;color:#111827
+        }
+        .brand-logo span{font-size:18px;font-weight:700;letter-spacing:-0.3px}
+
+        .brand-main{position:relative;z-index:1}
+        .brand h1{font-size:42px;font-weight:800;line-height:1.25;margin-bottom:20px;letter-spacing:-1px}
+        .brand-desc{font-size:15px;color:rgba(255,255,255,0.5);line-height:1.8;max-width:480px}
+
+        .features{
+            display:grid;grid-template-columns:1fr 1fr;
+            gap:14px;margin-top:50px;position:relative;z-index:1
+        }
+        .feat{
+            padding:20px;border:1px solid rgba(255,255,255,0.08);
+            background:rgba(255,255,255,0.03);border-radius:14px;
+            transition:all 0.3s
+        }
+        .feat:hover{border-color:rgba(255,255,255,0.15);background:rgba(255,255,255,0.06)}
+        .feat-num{font-size:28px;font-weight:800;color:#f59e0b;margin-bottom:8px}
+        .feat-text{font-size:13px;color:rgba(255,255,255,0.45);line-height:1.5}
+
+        .brand-foot{position:relative;z-index:1;padding-bottom:40px;font-size:12px;color:rgba(255,255,255,0.2)}
+
+        /* 右侧表单 */
+        .form-side{flex:1;display:flex;align-items:center;justify-content:center;background:#f8f9fc;padding:40px}
+        .form-box{width:100%;max-width:400px}
+
+        .form-box h2{font-size:28px;font-weight:700;margin-bottom:6px;color:#111827;letter-spacing:-0.5px}
+        .form-box .sub{color:#888;font-size:14px;margin-bottom:36px}
+
+        .tabs{display:flex;gap:0;margin-bottom:30px;background:#eef0f5;border-radius:12px;padding:4px}
+        .tab{
+            flex:1;padding:12px;text-align:center;font-size:13px;font-weight:500;
+            color:#888;cursor:pointer;border-radius:10px;transition:all 0.25s
+        }
+        .tab.on{background:#fff;color:#111827;box-shadow:0 2px 8px rgba(0,0,0,0.06)}
+
+        .msg{padding:12px 16px;border-radius:10px;font-size:13px;margin-bottom:16px;display:none}
+        .msg.err{background:#fff2f0;border:1px solid #ffccc7;color:#d32029}
+        .msg.ok{background:#f6ffed;border:1px solid #b7eb8f;color:#389e0d}
+        .msg.show{display:block;animation:slideUp 0.3s ease}
+        @keyframes slideUp{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+
+        .fg{margin-bottom:20px}
+        .fg label{display:block;font-size:13px;font-weight:500;color:#555;margin-bottom:8px}
+        .fg input{
+            width:100%;background:#fff;color:#111827;
+            border:1.5px solid #e5e7eb;border-radius:10px;
+            padding:14px 16px;font-size:14px;font-family:inherit;
+            outline:none;transition:all 0.25s
+        }
+        .fg input:focus{border-color:#4a6cf7;box-shadow:0 0 0 4px rgba(74,108,247,0.1)}
+        .fg input::placeholder{color:#bbb}
+
+        .row{display:flex;gap:10px}
+        .row input{flex:1}
+        .code-btn{
+            padding:0 22px;background:#111827;color:#fff;
+            border:none;border-radius:10px;cursor:pointer;
+            font-size:13px;font-family:inherit;font-weight:500;
+            transition:all 0.2s;white-space:nowrap
+        }
+        .code-btn:hover{background:#1f2937}
+        .code-btn:disabled{opacity:0.5;cursor:not-allowed}
+
+        .submit{
+            width:100%;padding:15px;
+            background:linear-gradient(135deg,#111827,#1f2937);
+            color:#fff;border:none;border-radius:12px;
+            font-size:15px;font-weight:600;font-family:inherit;
+            cursor:pointer;transition:all 0.3s;
+            letter-spacing:0.3px
+        }
+        .submit:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(17,24,39,0.25)}
+        .submit:active{transform:translateY(0)}
+
+        .hint{font-size:11px;color:#bbb;margin-top:5px}
+
+        .security{text-align:center;margin-top:32px;padding-top:24px;border-top:1px solid #eee}
+        .security-line{font-size:12px;color:#bbb;margin-top:8px}
+        .security-line a{color:#4a6cf7;text-decoration:none;font-weight:500}
+
+        .fp{display:none}.fp.on{display:block}
+
+        @media(max-width:900px){.brand{display:none}.form-side{background:#f8f9fc}}
+    </style>
+</head>
+<body>
+    <div class="login">
+        <div class="brand">
+            <div class="brand-bg">
+                <div class="circle c1"></div>
+                <div class="circle c2"></div>
+                <div class="circle c3"></div>
+            </div>
+            <div class="brand-top">
+                <div class="brand-logo">
+                    <div class="icon">E</div>
+                    <span>DeepCoding</span>
+                </div>
+            </div>
+            <div class="brand-main">
+                <h1>AI驱动的<br>智能编程平台</h1>
+                <p class="brand-desc">面向开发者的一体化智能编程助手。集成AI对话、代码审查、智能搜索和深度思考，让编程更高效、更智能。</p>
+                <div class="features">
+                    <div class="feat"><div class="feat-num">01</div><div class="feat-text">智能代码审查与自动修复</div></div>
+                    <div class="feat"><div class="feat-num">02</div><div class="feat-text">AI对话驱动的代码生成</div></div>
+                    <div class="feat"><div class="feat-num">03</div><div class="feat-text">在线代码编辑与语法高亮</div></div>
+                    <div class="feat"><div class="feat-num">04</div><div class="feat-text">深度思考与智能搜索</div></div>
+                </div>
+            </div>
+            <div class="brand-foot">&copy; 2026 DeepCoding. All Rights Reserved.</div>
+        </div>
+        <div class="form-side">
+            <div class="form-box">
+                <h2>账号登录</h2>
+                <p class="sub">请输入你的手机号和密码登录系统</p>
+                <div class="tabs">
+                    <div class="tab on" data-f="pw">密码登录</div>
+                    <div class="tab" data-f="code">验证码登录</div>
+                    <div class="tab" data-f="reg">注册</div>
+                </div>
+                <div class="msg" id="err"></div>
+                <div class="msg" id="ok"></div>
+                <div class="fp on" id="fp-pw">
+                    <div class="fg"><label>手机号</label><input type="tel" id="pw-phone" maxlength="11" placeholder="请输入手机号"></div>
+                    <div class="fg"><label>密码</label><input type="password" id="pw-pwd" placeholder="请输入登录密码"></div>
+                    <button class="submit" id="btn-pw">登录系统</button>
+                </div>
+                <div class="fp" id="fp-code">
+                    <div class="fg"><label>手机号</label><input type="tel" id="c-phone" maxlength="11" placeholder="请输入手机号"></div>
+                    <div class="fg"><label>验证码</label><div class="row"><input type="text" id="c-code" maxlength="6" placeholder="请输入验证码"><button class="code-btn" id="btn-sc">获取验证码</button></div></div>
+                    <button class="submit" id="btn-cl">登录系统</button>
+                </div>
+                <div class="fp" id="fp-reg">
+                    <div class="fg"><label>手机号</label><input type="tel" id="r-phone" maxlength="11" placeholder="请输入手机号"></div>
+                    <div class="fg"><label>昵称</label><input type="text" id="r-name" placeholder="选填"><div class="hint">不填默认为"用户"</div></div>
+                    <div class="fg"><label>密码</label><input type="password" id="r-pwd" placeholder="至少6位"></div>
+                    <div class="fg"><label>确认密码</label><input type="password" id="r-pwd2" placeholder="再次输入密码"></div>
+                    <button class="submit" id="btn-reg">注册</button>
+                </div>
+                <div class="security">
+                    <div style="font-size:12px;color:#bbb">安全提示</div>
+                    <div class="security-line">请确认当前访问环境安全</div>
+                    <div class="security-line">如无法登录，请联系系统管理员或 <a href="#">技术支持</a></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        const err=document.getElementById('err'),ok=document.getElementById('ok');
+        function showErr(m){err.textContent=m;err.className='msg err show';ok.className='msg'}
+        function showOk(m){ok.textContent=m;ok.className='msg ok show';err.className='msg'}
+        function hide(){err.className='msg';ok.className='msg'}
+        document.querySelectorAll('.tab').forEach(t=>{t.onclick=()=>{document.querySelectorAll('.tab').forEach(s=>s.classList.remove('on'));t.classList.add('on');document.querySelectorAll('.fp').forEach(f=>f.classList.remove('on'));document.getElementById('fp-'+t.dataset.f).classList.add('on');hide()}});
+        async function post(u,d){const r=await fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});return r.json()}
+        document.getElementById('btn-pw').onclick=async()=>{const phone=document.getElementById('pw-phone').value.trim(),pwd=document.getElementById('pw-pwd').value;hide();if(!phone||!pwd){showErr('请填写手机号和密码');return}const r=await post('/api/login',{phone,pwd});if(r.ok){showOk('登录成功，正在跳转...');setTimeout(()=>location.href='/',600)}else showErr(r.err)};
+        let timer=null;
+        document.getElementById('btn-sc').onclick=async()=>{const phone=document.getElementById('c-phone').value.trim();hide();if(!phone){showErr('请输入手机号');return}const btn=document.getElementById('btn-sc');btn.disabled=true;const r=await post('/api/send_code',{phone});if(r.ok){showOk(r.msg);let s=60;btn.textContent=s+'s';timer=setInterval(()=>{s--;btn.textContent=s+'s';if(s<=0){clearInterval(timer);btn.textContent='获取验证码';btn.disabled=false}},1000)}else{showErr(r.err);btn.disabled=false}};
+        document.getElementById('btn-cl').onclick=async()=>{const phone=document.getElementById('c-phone').value.trim(),code=document.getElementById('c-code').value.trim();hide();if(!phone||!code){showErr('请填写手机号和验证码');return}const r=await post('/api/login_code',{phone,code});if(r.ok){showOk('登录成功，正在跳转...');setTimeout(()=>location.href='/',600)}else showErr(r.err)};
+        document.getElementById('btn-reg').onclick=async()=>{const phone=document.getElementById('r-phone').value.trim(),name=document.getElementById('r-name').value.trim(),pwd=document.getElementById('r-pwd').value,pwd2=document.getElementById('r-pwd2').value;hide();if(!phone||!pwd){showErr('手机号和密码不能为空');return}if(pwd!==pwd2){showErr('两次密码不一致');return}if(pwd.length<6){showErr('密码至少6位');return}const r=await post('/api/register',{phone,pwd,name});if(r.ok){showOk('注册成功，正在跳转...');setTimeout(()=>location.href='/',600)}else showErr(r.err)};
+        document.querySelectorAll('input').forEach(i=>{i.onkeydown=e=>{if(e.key==='Enter')i.closest('.fp').querySelector('.submit').click()}});
+    </script>
+</body>
+</html>
